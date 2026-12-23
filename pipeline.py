@@ -26,11 +26,13 @@ def preprocess(df: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
 
 def train(X: np.ndarray, y: np.ndarray) -> dict:
     # Simple logistic regression via gradient descent (no sklearn dependency)
+    X = np.asarray(X, dtype=float)
+    y = np.asarray(y)
     n, d = X.shape
     weights = np.zeros(d)
     bias = 0.0
     lr = 0.01
-    epochs = 100
+    epochs = 1000
     for _ in range(epochs):
         z = X @ weights + bias
         p = 1 / (1 + np.exp(-z))
